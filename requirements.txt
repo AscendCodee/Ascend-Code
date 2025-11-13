@@ -1,3 +1,13 @@
 Flask==3.0.0
 SQLAlchemy==2.0.23
 requests==2.32.3
+Flask
+Flask-SQLAlchemy
+Flask-Migrate
+Flask-Login
+Flask-Bcrypt
+Flask-WTF
+SQLAlchemy
+email-validator
+gunicorn
+requests
