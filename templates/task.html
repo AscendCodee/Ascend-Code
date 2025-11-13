@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block head_extra %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.32.7/ace.js" crossorigin="anonymous"></script>
+{% endblock %}
+
+{% block content %}
+<h1>{{ task.title }}</h1>
+<div class="muted">Тема: {{ task.topic }} · Сложность: {{ task.difficulty }}</div>
+
+<div class="row" style="margin-top:16px">
+  <div class="card">
+    <h3>Условие</h3>
+    <p>{{ task.statement }}</p>
+
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <div>
+        <div class="muted">Формат ввода</div>
+        <input value="{{ task.input_fmt }}" readonly>
+      </div>
+      <div>
+        <div class="muted">Формат вывода</div>
+        <input value="{{ task.output_fmt }}" readonly>
+      </div>
+    </div>
+
+    <h3 style="margin-top:16px">Примеры</h3>
+    <div class="grid">
+      {% for s in samples %}
+        <div class="grid" style="grid-template-columns:1fr 1fr">
+          <div><div class="muted">Ввод</div><textarea readonly rows="2">{{ s.in }}</textarea></div>
+          <div><div class="muted">Вывод</div><input readonly value="{{ s.out }}"></div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Компилятор (онлайн)</h3>
+
+    <div class="grid" style="grid-template-columns:auto 1fr">
+      <select id="lang">
+        <option value="python">Python</option>
+        <option value="cpp">C++</option>
+      </select>
+      <div id="editor" style="height:320px;border:1px solid #eee;border-radius:10px"></div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:8px">
+      <textarea id="stdin" rows="4" placeholder="ввод для программы"></textarea>
+      <textarea id="stdout" rows="4" placeholder="вывод программы" readonly></textarea>
+    </div>
+
+    <div class="grid" style="grid-template-columns:auto auto;justify-content:start;margin-top:8px;gap:8px">
+      <button onclick="runOnce()">Запустить</button>
+      <button onclick="runSamples()">Проверить на примерах</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block body_extra %}
+<script>
+  const editor = ace.edit("editor");
+  editor.setTheme("ace/theme/github");
+  editor.session.setMode("ace/mode/python");
+  editor.setValue(`# напишите решение тут\n`, 1);
+
+  const langSelect = document.getElementById('lang');
+  langSelect.addEventListener('change', () => {
+    editor.session.setMode(langSelect.value === 'cpp' ? "ace/mode/c_cpp" : "ace/mode/python");
+  });
+
+  async function apiRun(source, stdin, language) {
+    const r = await fetch("{{ url_for('run_code') }}", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({language, source, stdin})
+    });
+    return await r.json();
+  }
+
+  async function runOnce() {
+    const out = document.getElementById('stdout');
+    out.value = "Выполняется...";
+    const res = await apiRun(editor.getValue(), document.getElementById('stdin').value, langSelect.value);
+    out.value = res.ok ? (res.stdout || res.stderr || "(пусто)") : ("Ошибка: " + (res.error || ''));
+  }
+
+  async function runSamples() {
+    const out = document.getElementById('stdout');
+    out.value = "Проверка...";
+    const samples = {{ samples|tojson }};
+    let ok = 0, total = samples.length, report = [];
+    for (const s of samples) {
+      const res = await apiRun(editor.getValue(), s.in, langSelect.value);
+      if (!res.ok) { report.push("ERR: " + (res.error||"")); continue; }
+      const got = (res.stdout || "").trim();
+      const exp = (s.out || "").trim();
+      const pass = (got === exp);
+      if (pass) ok++;
+      report.push((pass ? "OK" : "WA") + ` | in: ${JSON.stringify(s.in)} | out: ${JSON.stringify(got)} | exp: ${JSON.stringify(exp)}`);
+    }
+    out.value = `Passed ${ok}/${total}\n` + report.join("\n");
+  }
+</script>
+{% endblock %}

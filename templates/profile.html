@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Профиль: {{ u.name }}</h2>
+<div class="card">
+  <div class="muted">Последние отправки</div>
+  <table style="width:100%;border-collapse:collapse;margin-top:10px">
+    <tr><th style="text-align:left">Задача</th><th>Язык</th><th>Вердикт</th><th>Время</th></tr>
+    {% for s in subs %}
+      <tr>
+        <td><a href="{{ url_for('task_view', task_id=s.task_id) }}">{{ s.task.title }}</a></td>
+        <td style="text-align:center">{{ s.lang }}</td>
+        <td style="text-align:center">{{ s.verdict }}</td>
+        <td style="text-align:center">{{ s.time_ms }} ms</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4" class="muted">Пока нет отправок</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

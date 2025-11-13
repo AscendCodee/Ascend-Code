@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="card" style="min-width:180px"><div class="muted">Аккаунт</div><div style="font-size:20px">{{ current_user.name }}</div></div>
+  <div class="card" style="min-width:180px"><div class="muted">Задач</div><div style="font-size:20px">{{ tasks|length }}</div></div>
+  <div class="card" style="min-width:180px"><div class="muted">Групп</div><div style="font-size:20px">{{ groups|length }}</div></div>
+</div>
+
+<h3>Быстрые действия</h3>
+<div class="row">
+  <a class="btn" href="{{ url_for('tasks_generator') }}">Генератор задач</a>
+  <a class="btn" href="{{ url_for('tasks_create') }}">Добавить задачу вручную</a>
+  <a class="btn" href="{{ url_for('groups_create') }}">Создать группу</a>
+</div>
+
+<h3 style="margin-top:20px">Последние задачи</h3>
+<div class="row">
+  {% for t in tasks %}
+    <div class="card" style="min-width:240px;max-width:280px">
+      <div class="muted">{{ t.topic }} · {{ t.difficulty }}</div>
+      <div style="font-weight:600">{{ t.title }}</div>
+      <a class="btn" style="margin-top:10px" href="{{ url_for('task_view', task_id=t.id) }}">Открыть</a>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

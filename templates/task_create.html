@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Новая задача{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:980px;margin:0 auto;padding:24px;">
+  <h1 class="mb-4" style="font-size:28px;font-weight:700;">Новая задача</h1>
+
+  <form method="post">
+    <!-- Заголовок и метаданные -->
+    <div class="card" style="background:var(--card,#141824);padding:16px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.2);margin-bottom:16px;">
+      <label style="display:block;margin-bottom:6px;">Название</label>
+      <input name="title" required placeholder="Например: Сумма двух чисел"
+             style="width:100%;padding:10px;border-radius:8px;border:1px solid #333;background:#0f1115;color:#eaeaea;margin-bottom:12px;">
+
+      <div style="display:grid;grid-template-columns:1fr 180px;gap:12px;">
+        <div>
+          <label style="display:block;margin-bottom:6px;">Тема</label>
+          <input name="topic" placeholder="intro/strings/graphs"
+                 style="width:100%;padding:10px;border-radius:8px;border:1px solid #333;background:#0f1115;color:#eaeaea;">
+        </div>
+        <div>
+          <label style="display:block;margin-bottom:6px;">Сложность</label>
+          <select name="difficulty"
+                  style="width:100%;padding:10px;border-radius:8px;border:1px solid #333;background:#0f1115;color:#eaeaea;">
+            <option value="easy">easy</option>
+            <option value="medium">medium</option>
+            <option value="hard">hard</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Условие и форматы -->
+    <div class="card" style="background:var(--card,#141824);padding:16px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.2);margin-bottom:16px;">
+      <label style="display:block;margin-bottom:6px;">Условие</label>
+      <textarea name="statement" rows="6" required placeholder="Опиши задачу кратко и понятно."
+                style="width:100%;padding:10px;border-radius:8px;border:1px solid #333;background:#0f1115;color:#eaeaea;margin-bottom:12px;"></textarea>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div>
+          <label style="display:block;margin-bottom:6px;">Формат ввода</label>
+          <input name="input_fmt" placeholder="Напр.: Два целых a и b"
+                 style="width:100%;padding:10px;border-radius:8px;border:1px solid #333;background:#0f1115;color:#eaeaea;">
+        </div>
+        <div>
+          <label style="display:block;margin-bottom:6px;">Формат вывода</label>
+          <input name="output_fmt" placeholder="Напр.: Одно целое — a+b"
+                 style="width:100%;padding:10px;border-radius:8px;border:1px solid #333;background:#0f1115;color:#eaeaea;">
+        </div>
+      </div>
+    </div>
+
+    <!-- Примеры -->
+    <div class="card" style="background:var(--card,#141824);padding:16px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.2);margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <label>Примеры</label>
+        <small style="color:#8f9bb3">Можно JSON или построчно <code>input|output</code></small>
+      </div>
+      <textarea id="samples" name="samples" rows="6"
+        placeholder='[{"in":"2 3","out":"5"},{"in":"-5 10","out":"5"}]
+ИЛИ
+2 3|5
+-5 10|5'
+        style="width:100%;padding:10px;border-radius:8px;border:1px solid #333;background:#0f1115;color:#eaeaea;"></textarea>
+    </div>
+
+    <!-- Эталонный код для «похожести» -->
+    <div class="card" style="background:var(--card,#141824);padding:16px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.2);margin-bottom:16px;">
+      <h3 style="margin:0 0 12px 0;font-size:18px;">Эталонный код (используется, если внешняя проверка недоступна)</h3>
+
+      <div class="grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div>
+          <label style="display:block;margin-bottom:6px;">Python</label>
+          <textarea name="solution_py" rows="8"
+            placeholder="a,b=map(int,input().split());print(a+b)"
+            style="width:100%;padding:10px;border-radius:8px;border:1px solid #333;background:#0f1115;color:#eaeaea;"></textarea>
+        </div>
+        <div>
+          <label style="display:block;margin-bottom:6px;">C++</label>
+          <textarea name="solution_cpp" rows="8"
+            placeholder="#include &lt;bits/stdc++.h&gt;
+using namespace std;
+int main(){ios::sync_with_stdio(false);cin.tie(nullptr);
+int a,b; if(!(cin&gt;&gt;a&gt;&gt;b)) return 0; cout&lt;&lt;a+b;}"
+            style="width:100%;padding:10px;border-radius:8px;border:1px solid #333;background:#0f1115;color:#eaeaea;"></textarea>
+        </div>
+        <div style="grid-column:1 / span 2;">
+          <label style="display:block;margin-bottom:6px;">Java</label>
+          <textarea name="solution_java" rows="10"
+            placeholder="import java.util.*;
+public class Main{public static void main(String[]a){
+  Scanner sc=new Scanner(System.in);
+  int x=sc.nextInt(),y=sc.nextInt();
+  System.out.println(x+y);
+}}"
+            style="width:100%;padding:10px;border-radius:8px;border:1px solid #333;background:#0f1115;color:#eaeaea;"></textarea>
+        </div>
+      </div>
+
+      <small style="color:#8f9bb3;display:block;margin-top:8px;">
+        Подсказка: эталон не показывается ученикам и нужен, чтобы при падении внешнего
+        компилятора мы всё равно могли принять «похожие» решения и дать советы.
+      </small>
+    </div>
+
+    <!-- Кнопка -->
+    <button type="submit"
+            style="width:100%;padding:12px 16px;border:none;border-radius:10px;background:#C6A545;color:#1c1c1c;font-weight:700;">
+      Сохранить
+    </button>
+  </form>
+</div>
+
+<!-- (необязательный) помощник: преобразовать строки в JSON по клику -->
+<script>
+  // Если админ вставил строки "in|out", это валидно и так — бэкенд сам распарсит.
+  // Этот скрипт лишь подчищает лишние пробелы при вставке.
+  (function () {
+    const ta = document.getElementById('samples');
+    if (!ta) return;
+    ta.addEventListener('blur', () => {
+      ta.value = ta.value.trim();
+    });
+  })();
+</script>
+{% endblock %}

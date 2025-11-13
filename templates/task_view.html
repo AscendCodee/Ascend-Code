@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid" style="grid-template-columns: 1.2fr 1fr; gap:16px">
+  <div class="card">
+    <div class="muted">{{ task.topic }} · {{ task.difficulty }}</div>
+    <h2 style="margin:6px 0 12px">{{ task.title }}</h2>
+    <div class="muted">Условие</div>
+    <div style="white-space:pre-wrap">{{ task.statement }}</div>
+    <div class="row" style="margin-top:10px">
+      <div class="pill">Ввод: {{ task.input_fmt or '—' }}</div>
+      <div class="pill">Вывод: {{ task.output_fmt or '—' }}</div>
+    </div>
+    <h4 style="margin-top:14px">Примеры</h4>
+    <div class="row">
+      {% for s in samples %}
+        <div class="card" style="min-width:220px">
+          <div class="muted">in</div><pre>{{ s.in }}</pre>
+          <div class="muted">out</div><pre>{{ s.out }}</pre>
+        </div>
+      {% else %}
+        <div class="muted">Нет примеров</div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="card">
+    <form method="post" action="{{ url_for('task_submit', task_id=task.id) }}" id="codeForm" class="grid">
+      <label>Язык
+        <select name="lang" id="langSel">
+          <option value="python">Python</option>
+          <option value="cpp">C++</option>
+          <option value="java">Java</option>
+        </select>
+      </label>
+      <div id="editor" style="height:320px;border:1px solid #23283a;border-radius:12px"></div>
+      <textarea name="code" id="codeField" hidden></textarea>
+      <button class="btn">Отправить</button>
+    </form>
+    <div class="muted" style="margin-top:10px">Код сохранится в отправке. Результат появится сверху.</div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs/loader.min.js"></script>
+<script>
+  const starter = {
+    python: 'a,b=map(int,input().split())\\nprint(a+b)',
+    cpp: '#include <bits/stdc++.h>\\nusing namespace std;\\nint main(){ios::sync_with_stdio(false);cin.tie(nullptr);long long a,b;if(!(cin>>a>>b)) return 0;cout<<a+b;}',
+    java: 'import java.util.*;\\npublic class Main{public static void main(String[] args){Scanner sc=new Scanner(System.in); long a=sc.nextLong(),b=sc.nextLong(); System.out.print(a+b);}}'
+  }
+  const langSel=document.getElementById('langSel'); let editor;
+  require.config({ paths:{'vs':'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs'} });
+  require(['vs/editor/editor.main'], function(){
+    editor=monaco.editor.create(document.getElementById('editor'),{value:starter['python'],language:'python',automaticLayout:true,fontSize:14,minimap:{enabled:false},theme:'vs-dark'});
+  });
+  langSel.addEventListener('change',()=>{
+    const l=langSel.value, map={python:'python',cpp:'cpp',java:'java'};
+    monaco.editor.setModelLanguage(editor.getModel(), map[l]||'python');
+    if(editor.getValue().trim().length===0) editor.setValue(starter[l]||'');
+  });
+  document.getElementById('codeForm').addEventListener('submit',()=>{document.getElementById('codeField').value=editor.getValue();});
+</script>
+{% endblock %}

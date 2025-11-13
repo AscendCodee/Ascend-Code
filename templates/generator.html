@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+{% if manual %}
+<div class="card" style="max-width:800px;margin:0 auto">
+  <h3>Добавить задачу вручную</h3>
+  <form method="post" class="grid">
+    <label>Заголовок <input name="title" required></label>
+    <div class="row">
+      <label style="flex:1">Тема <input name="topic" required placeholder="строки/числа/массивы"></label>
+      <label style="flex:1">Сложность
+        <select name="difficulty"><option>easy</option><option selected>medium</option><option>hard</option></select>
+      </label>
+    </div>
+    <label>Условие <textarea name="statement" rows="4" required></textarea></label>
+    <div class="row">
+      <label style="flex:1">Вход <textarea name="input_fmt" rows="3" required></textarea></label>
+      <label style="flex:1">Выход <textarea name="output_fmt" rows="3" required></textarea></label>
+    </div>
+    <label>samples_json
+      <textarea name="samples_json" rows="6" required>{{ example_samples }}</textarea>
+    </label>
+    <button class="btn">Сохранить</button>
+  </form>
+</div>
+{% else %}
+<div class="card" style="max-width:640px;margin:0 auto">
+  <h3>Генератор задач (разнообразные)</h3>
+  <form method="post" class="grid">
+    <label>Тема (необязательно) <input name="topic" placeholder="если пусто — поставится своя из шаблона"></label>
+    <div class="row">
+      <label style="flex:1">Сложность
+        <select name="difficulty"><option>easy</option><option selected>medium</option><option>hard</option></select>
+      </label>
+      <label style="flex:1">Количество <input type="number" min="1" max="50" name="count" value="6"></label>
+    </div>
+    <button class="btn">Сгенерировать</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

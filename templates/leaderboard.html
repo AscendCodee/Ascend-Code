@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Лидерборд</h2>
+<div class="card">
+  <table style="width:100%;border-collapse:collapse">
+    <tr><th style="text-align:left">Имя</th><th>OK</th><th>Всего</th></tr>
+    {% for r in rows %}
+      <tr><td><a href="{{ url_for('profile', user_id=r.id) }}">{{ r.name }}</a></td><td style="text-align:center">{{ r.ok_count or 0 }}</td><td style="text-align:center">{{ r.total or 0 }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

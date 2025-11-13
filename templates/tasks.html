@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Каталог задач</h2>
+<form method="get" class="row" style="align-items:end">
+  <label style="min-width:180px">Тема <input name="topic" value="{{ request.args.topic or '' }}" placeholder="intro / strings / graphs"></label>
+  <label style="min-width:180px">Сложность
+    <select name="difficulty">
+      <option value="">Любая</option>
+      {% for d in ['easy','medium','hard'] %}
+        <option value="{{ d }}" {% if request.args.difficulty==d %}selected{% endif %}>{{ d }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button class="btn">Фильтровать</button>
+  <a class="btn-outline" href="{{ url_for('tasks_create') }}">+ Добавить задачу</a>
+</form>
+
+<div class="row" style="margin-top:14px">
+  {% for t in tasks %}
+    <div class="card" style="min-width:260px;max-width:320px">
+      <div class="muted">{{ t.topic }} · {{ t.difficulty }}</div>
+      <div style="font-weight:600">{{ t.title }}</div>
+      <a class="btn" style="margin-top:10px" href="{{ url_for('task_view', task_id=t.id) }}">Решать</a>
+    </div>
+  {% else %}
+    <div class="muted">Пусто</div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="card" style="flex:2">
+    <h3>Группы</h3>
+    <div class="grid">
+      {% for g in groups %}
+        <div class="row" style="justify-content:space-between;align-items:center;border:1px solid #23283b;border-radius:12px;padding:10px">
+          <div><b>{{ g.name }}</b> <span class="muted">#{{ g.id }}</span></div>
+          <div class="row">
+            <a class="btn secondary" href="{{ url_for('group_view', gid=g.id) }}">Открыть</a>
+            {% if g.id in mine %}
+              <span class="pill">Вы участник</span>
+            {% elif g.id in pending %}
+              <span class="pill">Заявка отправлена</span>
+            {% else %}
+              <button class="btn" onclick="join({{g.id}})">Подать заявку</button>
+            {% endif %}
+          </div>
+        </div>
+      {% else %}
+        <div class="muted">Пока нет групп</div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="card" style="flex:1">
+    <h3>Создать группу</h3>
+    <form class="row" onsubmit="return createGroup()">
+      <input id="gname" placeholder="Название группы">
+      <button class="btn">Создать</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  async function join(id){
+    const r = await fetch('{{ url_for("group_join", gid=0) }}'.replace('0', id), {method:'POST'});
+    const j = await r.json(); if(j.ok) location.reload(); else alert(j.error);
+  }
+  async function createGroup(){
+    const name = document.getElementById('gname').value.trim();
+    if(!name) return false;
+    const r = await fetch('{{ url_for("groups_create") }}', {method:'POST', body:new URLSearchParams({name})});
+    const j = await r.json(); if(j.ok) location.href = '/groups/'+j.id; else alert(j.error);
+    return false;
+  }
+</script>
+{% endblock %}

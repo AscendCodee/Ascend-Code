@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Генератор задач</h2>
+<form method="post" class="row" style="align-items:end">
+  <label>Тема <input name="topic" value="intro"></label>
+  <label>Сложность
+    <select name="difficulty"><option>easy</option><option>medium</option><option>hard</option></select>
+  </label>
+  <label>Количество <input type="number" name="count" value="5" min="1" max="12"></label>
+  <button class="btn">Сгенерировать</button>
+</form>
+{% endblock %}

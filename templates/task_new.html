@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Новая задача</h1>
+<form method="post" class="grid2">
+  <div class="card">
+    <label>Название <input name="title" required></label>
+    <label>Тема <input name="topic" placeholder="введение/строки/графы…" required></label>
+    <label>Сложность
+      <select name="difficulty">
+        <option>easy</option><option>medium</option><option>hard</option>
+      </select>
+    </label>
+    <label>Условие <textarea name="statement" rows="6" required></textarea></label>
+  </div>
+  <div class="card">
+    <label>Формат ввода <input name="input_fmt"></label>
+    <label>Формат вывода <input name="output_fmt"></label>
+    <h4>Примеры (до 5)</h4>
+    {% for i in range(1,6) %}
+      <div class="row">
+        <input name="s{{i}}_in" placeholder="Ввод #{{i}}">
+        <input name="s{{i}}_out" placeholder="Вывод #{{i}}">
+      </div>
+    {% endfor %}
+    <button class="btn primary">Сохранить</button>
+  </div>
+</form>
+{% endblock %}

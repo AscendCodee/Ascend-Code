@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row" style="justify-content:space-between;align-items:center">
+  <h2>Группы</h2>
+  <a class="btn" href="{{ url_for('groups_create') }}">+ Создать</a>
+</div>
+<div class="row">
+  {% for g in groups %}
+    <div class="card" style="min-width:260px">
+      <div class="muted">Владелец: {{ g.owner.name }}</div>
+      <div style="font-weight:600">{{ g.name }}</div>
+      <a class="btn" style="margin-top:10px" href="{{ url_for('group_view', group_id=g.id) }}">Открыть</a>
+    </div>
+  {% else %}
+    <div class="muted">Нет групп</div>
+  {% endfor %}
+</div>
+{% endblock %}

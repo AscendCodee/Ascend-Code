@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width:460px;margin:40px auto">
+  <h2 style="margin-top:0">{{ 'Вход' if mode=='login' else 'Регистрация' }}</h2>
+  <form method="post" class="grid">
+    {% if mode=='register' %}<label>Имя <input name="name" required></label>{% endif %}
+    <label>Email <input name="email" type="email" required></label>
+    <label>Пароль <input name="password" type="password" required></label>
+    <button class="btn">{{ 'Войти' if mode=='login' else 'Создать аккаунт' }}</button>
+  </form>
+  <div style="margin-top:10px" class="muted">
+    {% if mode=='login' %}Нет аккаунта? <a href="{{ url_for('register') }}">Регистрация</a>
+    {% else %}Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a>{% endif %}
+  </div>
+</div>
+{% endblock %}

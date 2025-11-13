@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Профиль: {{ u.name }}</h2>
+  <div class="card">
+    <p><strong>Email:</strong> {{ u.email }}</p>
+    <p><strong>Решено задач:</strong> {{ solved }}</p>
+  </div>
+{% endblock %}

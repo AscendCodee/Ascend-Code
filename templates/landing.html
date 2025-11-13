@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Олимпиадная платформа</h1>
+  <p class="lead">Тренировки, группы и соревнования для школьников.</p>
+
+  {% if not me %}
+    <div class="row" style="gap:12px;margin-top:12px">
+      <a class="btn" href="{{ url_for('login') }}">Войти</a>
+      <a class="btn" href="{{ url_for('register') }}">Регистрация</a>
+    </div>
+  {% else %}
+    <div class="row" style="gap:12px;margin-top:12px">
+      <a class="btn" href="{{ url_for('tasks_list') }}">Перейти к задачам</a>
+      <a class="btn" href="{{ url_for('ide') }}">Открыть компилятор</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

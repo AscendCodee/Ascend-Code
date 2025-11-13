@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ other.name }}</h2>
+<p>{{ other.email }}</p>
+
+<div class="card">
+  {% for m in msgs %}
+    <div style="margin:6px 0">
+      <b>{{ "Вы" if m.a_id==current_user.id else other.name }}:</b> {{ m.text }}
+    </div>
+  {% else %}Диалог пуст{% endfor %}
+</div>
+
+<form method="post" action="{{ url_for('friend_send', user_id=other.id) }}" class="card">
+  <textarea name="text" rows="3" style="width:100%"></textarea>
+  <br><button class="btn">Отправить</button>
+</form>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width:800px;margin:0 auto">
+  <h3>Чат с {{ other.name }}</h3>
+  <div class="grid" style="max-height:380px;overflow:auto">
+    {% for m in msgs %}
+      <div class="row" style="gap:10px;align-items:flex-start">
+        <div class="pill">{{ 'Вы' if m.from_id==current_user.id else other.name }}</div>
+        <div class="card" style="flex:1">{{ m.content }}</div>
+      </div>
+    {% else %}<div class="muted">Сообщений пока нет</div>{% endfor %}
+  </div>
+  <form method="post" class="row" style="margin-top:10px">
+    <input name="content" placeholder="Сообщение..." style="flex:1">
+    <button class="btn">Отправить</button>
+  </form>
+</div>
+{% endblock %}

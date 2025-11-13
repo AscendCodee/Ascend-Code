@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row" style="justify-content:space-between;align-items:center">
+  <h2>{{ g.name }}</h2>
+  {% if not membership %}
+    <form method="post" action="{{ url_for('group_join', group_id=g.id) }}"><button class="btn">Подать заявку</button></form>
+  {% elif not membership.approved %}
+    <div class="pill">Заявка на одобрении</div>
+  {% else %}
+    <div class="pill">Вы участник</div>
+  {% endif %}
+</div>
+
+<h3>Участники</h3>
+<div class="row">
+  {% for m in members %}
+    <div class="pill">{{ m.user.name }} · {{ m.role }}</div>
+  {% endfor %}
+</div>
+
+{% if membership and membership.role=='owner' %}
+  <h4 style="margin-top:16px">Ожидающие заявки</h4>
+  <div class="row">
+    {% for m in g.group_members if not m.approved %}
+      <form method="post" action="{{ url_for('group_approve', group_id=g.id, member_id=m.id) }}">
+        <div class="pill">{{ m.user.name }} <button class="btn" style="margin-left:8px">Одобрить</button></div>
+      </form>
+    {% else %}<div class="muted">Нет заявок</div>{% endfor %}
+  </div>
+{% endif %}
+
+<h3 style="margin-top:20px">Задачи</h3>
+<div class="row">
+  {% for t in tasks %}
+    <div class="card" style="min-width:240px"><div class="muted">{{ t.topic }} · {{ t.difficulty }}</div>
+      <div style="font-weight:600">{{ t.title }}</div>
+      <a class="btn" style="margin-top:10px" href="{{ url_for('task_view', task_id=t.id) }}">Открыть</a>
+    </div>
+  {% endfor %}
+</div>
+
+<h3 style="margin-top:20px">Чат группы</h3>
+<div class="card">
+  <div class="grid">
+    <div style="max-height:220px;overflow:auto">
+      {% for m in msgs %}
+        <div class="row" style="align-items:center">
+          <div class="muted" style="width:140px">{{ m.created_at.strftime('%H:%M %d.%m') }}</div>
+          <div><b>{{ m.from_id == current_user.id and 'Вы' or 'Участник '+m.from_id|string }}</b>: {{ m.text }}</div>
+        </div>
+      {% else %}<div class="muted">Сообщений пока нет</div>{% endfor %}
+    </div>
+    {% if membership and membership.approved %}
+      <form method="post" action="{{ url_for('group_message', group_id=g.id) }}" class="row">
+        <input name="text" placeholder="Сообщение...">
+        <button class="btn">Отправить</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

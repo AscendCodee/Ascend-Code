@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Генератор задач</h1>
+<form method="post" class="form inline" style="gap:8px">
+  <input name="topic" placeholder="тема (введение/строки/графы)" value="введение" required>
+  <select name="difficulty">
+    <option>easy</option><option selected>medium</option><option>hard</option>
+  </select>
+  <input type="number" name="amount" min="1" max="20" value="5">
+  <button class="btn">Сгенерировать</button>
+</form>
+<p class="muted">Шаблонный генератор создаёт разные задачи по теме без повторов текста условий.</p>
+{% endblock %}

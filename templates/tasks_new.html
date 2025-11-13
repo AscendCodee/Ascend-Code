@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Новая задача</h1>
+
+<form method="post" class="grid" style="max-width:900px">
+  <label>Название
+    <input name="title" required>
+  </label>
+
+  <div class="grid-3">
+    <label>Тема
+      <input name="topic" placeholder="введение / строки / графы ..." required>
+    </label>
+    <label>Сложность
+      <select name="difficulty">
+        <option>easy</option>
+        <option>medium</option>
+        <option>hard</option>
+      </select>
+    </label>
+    <div></div>
+  </div>
+
+  <label>Условие
+    <textarea name="statement" class="mono" rows="6" required></textarea>
+  </label>
+
+  <div class="grid-2">
+    <label>Формат ввода
+      <input name="input_fmt" placeholder="см. условие">
+    </label>
+    <label>Формат вывода
+      <input name="output_fmt" placeholder="одно число/строка">
+    </label>
+  </div>
+
+  <h3>Примеры</h3>
+  <div class="grid-3">
+    <div>
+      <label>Ввод #1
+        <textarea name="sample_in_1" class="mono" rows="5"></textarea>
+      </label>
+      <label>Вывод #1
+        <input name="sample_out_1">
+      </label>
+    </div>
+    <div>
+      <label>Ввод #2
+        <textarea name="sample_in_2" class="mono" rows="5"></textarea>
+      </label>
+      <label>Вывод #2
+        <input name="sample_out_2">
+      </label>
+    </div>
+    <div>
+      <label>Ввод #3
+        <textarea name="sample_in_3" class="mono" rows="5"></textarea>
+      </label>
+      <label>Вывод #3
+        <input name="sample_out_3">
+      </label>
+    </div>
+  </div>
+
+  <button class="button primary" type="submit">Создать</button>
+</form>
+{% endblock %}

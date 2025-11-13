@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <form class="row" method="get">
+    <select name="topic">
+      <option value="">Тема: все</option>
+      {% for tp in topics %}
+        <option value="{{tp}}" {% if request.args.get('topic')==tp %}selected{% endif %}>{{tp}}</option>
+      {% endfor %}
+    </select>
+    <select name="difficulty">
+      <option value="">Сложность: все</option>
+      {% for d in ['easy','medium','hard'] %}
+        <option {% if request.args.get('difficulty')==d %}selected{% endif %}>{{d}}</option>
+      {% endfor %}
+    </select>
+    <button class="btn">Фильтр</button>
+  </form>
+</div>
+
+<div class="grid">
+  {% for t in tasks %}
+    <div class="card">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <div>
+          <div><a href="{{ url_for('task_view', tid=t.id) }}"><b>{{ t.title }}</b></a></div>
+          <div class="muted">{{ t.topic }} • {{ t.difficulty }}</div>
+        </div>
+        <a class="btn secondary" href="{{ url_for('task_view', tid=t.id) }}">Решать</a>
+      </div>
+    </div>
+  {% else %}
+    <div class="muted">Ничего не найдено</div>
+  {% endfor %}
+</div>
+{% endblock %}

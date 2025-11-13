@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Друзья</h2>
+
+<h3>Пользователи</h3>
+<div class="row">
+  {% for u in users %}
+    <form method="post" action="{{ url_for('friends_request', user_id=u.id) }}">
+      <div class="pill">{{ u.name }} <button class="btn" style="margin-left:8px">Добавить</button></div>
+    </form>
+  {% else %}<div class="muted">Пусто</div>{% endfor %}
+</div>
+
+<h3 style="margin-top:16px">Входящие заявки</h3>
+<div class="row">
+  {% for r in incoming %}
+    <form method="post" action="{{ url_for('friends_accept', req_id=r.id) }}"><div class="pill">{{ r.from_user.name }} <button class="btn" style="margin-left:8px">Принять</button></div></form>
+    <form method="post" action="{{ url_for('friends_decline', req_id=r.id) }}"><button class="btn-outline">Отклонить</button></form>
+  {% else %}<div class="muted">Нет</div>{% endfor %}
+</div>
+
+<h3 style="margin-top:16px">Исходящие</h3>
+<div class="row">
+  {% for r in outgoing %}<div class="pill">{{ r.to_user.name }} · ожидает</div>{% else %}<div class="muted">Нет</div>{% endfor %}
+</div>
+
+<h3 style="margin-top:16px">Друзья</h3>
+<div class="row">
+  {% for r in accepted %}
+    <div class="pill">{{ r.from_user.id==current_user.id and r.to_user.name or r.from_user.name }}</div>
+  {% else %}<div class="muted">Пока нет</div>{% endfor %}
+</div>
+{% endblock %}
