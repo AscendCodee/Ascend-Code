@@ -617,5 +617,5 @@ def bootstrap():
 # =======================
 if __name__ == '__main__':
     bootstrap()
-    port = int(os.environ.get('PORT', '5000'))  # хочешь 7777: PORT=7777 python3 main.py
-    app.run(debug=True, port=port)
+    port = int(os.environ.get('PORT', '5000'))
+    app.run(host='0.0.0.0', port=port)  # debug можно выключить на проде
